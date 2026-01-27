@@ -155,10 +155,10 @@ def diarize_and_transcribe_bootstrap(audio_path: str):
     model = whisperx.load_model(
         "large-v2",
         device=device,
-        compute_type="int8"
+        compute_type="int8"    #
     )
 
-    audio = whisperx.load_audio(clean_path)
+    audio = whisperx.load_audio        (clean_path)                    #WhisperX provides alignment support
 
     
     result = model.transcribe(audio, language="en", batch_size=8)
